@@ -1,0 +1,43 @@
+-- ============================================
+--  ANTI-RAGDOLL — FiveM (client.lua)
+--  Commande : /antiragg  (ou /ar)
+--  Réactive aussi la touche U (optionnel)
+-- ============================================
+
+local antiRagdoll = false          -- état actuel (désactivé au départ)
+
+-- Fonction qui applique / retire l'anti-ragdoll
+local function applyAntiRagdoll()
+    local player = PlayerPedId()
+    -- On empêche (ou on réautorise) le ragdoll du joueur
+    SetPedCanRagdoll(player, not antiRagdoll)
+
+    if antiRagdoll then
+        print("^2[Anti-Ragdoll] ACTIVE")
+    else
+        print("^1[Anti-Ragdoll] DESACTIVE")
+    end
+end
+
+-- Commande /antiragg pour activer/désactiver
+RegisterCommand('antiragg', function()
+    antiRagdoll = not antiRagdoll
+    applyAntiRagdoll()
+end, false)
+
+-- Raccourci /ar
+RegisterCommand('ar', function()
+    antiRagdoll = not antiRagdoll
+    applyAntiRagdoll()
+end, false)
+
+-- (Optionnel) Toggle avec la touche U
+Citizen.CreateThread(function()
+    while true do
+        Citizen.Wait(0)
+        if IsControlJustPressed(0, 303) then   -- 303 = touche U
+            antiRagdoll = not antiRagdoll
+            applyAntiRagdoll()
+        end
+    end
+end)
